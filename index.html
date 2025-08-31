@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kalkulator Tagihan Klinik</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+    <h2>Kalkulator Tagihan Klinik</h2>
+    <div class="form-group">
+        <label for="tanggal">Tanggal:</label>
+        <div class="input-group full-width">
+            <input type="date" id="tanggal" name="tanggal">
+        </div>
+    </div>
+    <div class="form-group">
+        <label for="merk">Merk:</label>
+        <div class="input-group full-width">
+            <select id="merk" name="merk">
+                <option value="" disabled selected>Pilih Merk</option>
+                <option value="sanbe">Sanbe</option>
+                <option value="lapi">Lapi</option>
+                <option value="dexa edi">Dexa Edi</option>
+                <option value="dexa memet">Dexa Memet</option>
+            </select>
+        </div>
+    </div>
+    <div class="form-group">
+        <label for="hna">HNA:</label>
+        <div class="input-group">
+            <input type="number" id="hna-value" class="value-input" placeholder="Rp" oninput="updateResults()">
+            <select id="hna-operator" class="operator-select" onchange="updateResults()">
+                <option value="*">*</option>
+                <option value="+">+</option>
+                <option value="-">-</option>
+                <option value="/">/</option>
+            </select>
+            <input type="number" id="hna-percent" class="percent-input" placeholder="%" oninput="updateResults()">
+        </div>
+    </div>
+    <div class="form-group">
+        <label for="total-value">Total Tagihan:</label>
+        <div class="input-group">
+            <input type="number" id="total-value" class="value-input" placeholder="Rp" oninput="updateResults()">
+            <select id="total-operator" class="operator-select" onchange="updateResults()">
+                <option value="*">*</option>
+                <option value="+">+</option>
+                <option value="-">-</option>
+                <option value="/">/</option>
+            </select>
+            <input type="number" id="total-percent" class="percent-input" placeholder="%" oninput="updateResults()">
+        </div>
+    </div>
+    <div class="form-group">
+        <label for="irman-ppn-value">Tagihan Irman (PPN 11%):</label>
+        <div class="input-group">
+            <input type="number" id="irman-ppn-value" class="value-input" placeholder="Rp" oninput="updateResults()">
+        </div>
+    </div>
+    <div class="form-group">
+        <label for="irman-calc-value">Tagihan Irman (persen):</label>
+        <div class="input-group">
+            <input type="number" id="irman-calc-value" class="value-input" placeholder="Rp" oninput="updateResults()">
+            <select id="irman-calc-operator" class="operator-select" onchange="updateResults()">
+                <option value="*">*</option>
+                <option value="+">+</option>
+                <option value="-">-</option>
+                <option value="/">/</option>
+            </select>
+            <input type="number" id="irman-calc-percent" class="percent-input" placeholder="%" oninput="updateResults()">
+        </div>
+    </div>
+    <div class="form-group">
+        <label for="fee-value-group">Fee Klinik:</label>
+        <div class="fee-inputs">
+            <input type="number" id="fee-value-1" placeholder="Nominal 1" oninput="updateResults()">
+            <select id="fee-operator-1" onchange="updateResults()">
+                <option value="+">+</option>
+                <option value="-">-</option>
+                <option value="*">*</option>
+                <option value="/">/</option>
+            </select>
+            <input type="number" id="fee-value-2" placeholder="Nominal 2" oninput="updateResults()">
+        </div>
+    </div>
+    <div class="form-group">
+        <label for="fee-fix-value-group">Fee Klinik Fix:</label>
+        <div class="fee-inputs">
+            <input type="number" id="fee-fix-value-1" placeholder="Nominal 1" oninput="updateResults()">
+            <select id="fee-fix-operator" onchange="updateResults()">
+                <option value="+">+</option>
+                <option value="-">-</option>
+                <option value="*">*</option>
+                <option value="/">/</option>
+            </select>
+            <input type="number" id="fee-fix-value-2" placeholder="Nominal 2" oninput="updateResults()">
+        </div>
+    </div>
+
+    <div id="hasil-container">
+        <label for="keterangan-hasil">Keterangan Hasil:</label>
+        <textarea id="keterangan-hasil" readonly></textarea>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
